@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>New Year Countdown</title>
+  <link rel="icon" type="image/png" href="/SenorAIC.png" />
+  <link rel="apple-touch-icon" href="/SenorAIC.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Outfit:wght@300;500&display=swap" rel="stylesheet" />
+  <style>
+    #full {
+      position: fixed; right: 12px; bottom: 12px; z-index: 10;
+      padding: 7px 14px; border-radius: 99px; cursor: pointer;
+      font: 500 13px Outfit, sans-serif; color: #fff3d6;
+      background: #2b1760; border: 1px solid #ffb627;
+    }
+    #full:fullscreen { display: none; }
+    @media (orientation: portrait) { footer { bottom: 56px !important; } }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <button id="full" type="button">Switch to full screen</button>
+  <script type="module" src="/src/main.jsx"></script>
+  <script>
+    const button = document.getElementById('full')
+    const page = document.documentElement
+    const open = page.requestFullscreen || page.webkitRequestFullscreen
+    const isFull = () => document.fullscreenElement || document.webkitFullscreenElement
+
+    if (!open) button.hidden = true
+
+    button.addEventListener('click', () => open.call(page))
+
+    const update = () => { button.style.display = isFull() ? 'none' : '' }
+    document.addEventListener('fullscreenchange', update)
+    document.addEventListener('webkitfullscreenchange', update)
+  </script>
+</body>
+</html>

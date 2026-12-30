@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Cinzel:wght@800&display=swap');
+* { box-sizing: border-box; margin: 0; }
+html, body, #root, main { height: 100%; width: 100%; }
+body { background: #0d0826; color: #fff3d6; font-family: Outfit, system-ui, sans-serif; overflow: hidden; }
+main {
+  position: relative;
+  background: radial-gradient(ellipse at 50% 110%, #4a1650 0%, #1b0f45 45%, #0d0826 100%);
+}
+.hint, .wish { position: absolute; left: 0; right: 0; text-align: center; padding: 0 24px; }
+.hint { top: 14%; font-size: 1.25rem; font-weight: 300; }
+.wish { bottom: 6%; animation: rise 1.2s ease-out both; }
+h1 { font: 600 clamp(2.6rem, 9vw, 6rem)/1.05 Fraunces, Georgia, serif; text-shadow: 0 0 32px #ff4d8d88; }
+.line { max-width: 34ch; margin: 16px auto; font-size: clamp(1.05rem, 2.5vw, 1.4rem); font-weight: 300; line-height: 1.5; }
+.from { font-weight: 300; }
+.from strong { display: block; margin-top: 4px; font-size: 1.5rem; font-weight: 500; color: #ffb627; }
+@media (prefers-reduced-motion: reduce) { .wish { animation: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+.logo {
+  position: absolute; top: 3vmin; z-index: 1; display: flex; align-items: center;
+  height: clamp(52px, 15vmin, 170px); max-width: 42vw; font-weight: 500; font-size: clamp(1rem, 3vmin, 2rem);
+}
+.logo.left { left: 4vmin; }
+.logo.right { right: 4vmin; justify-content: flex-end; }
+.logo img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+
+.count {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 3vmin; padding: 17vmin 4vw 11vmin; text-align: center;
+}
+h2 { font: 600 clamp(1.8rem, 8vmin, 6.5rem)/1.15 Fraunces, Georgia, serif; color: #fff; }
+.quote { font-size: clamp(1rem, 3.2vmin, 2.2rem); font-weight: 300; }
+.clock { --c: min(27vw, 42vmin); display: flex; gap: calc(var(--c) * .12); margin-top: 3vmin; }
+.unit span {
+  display: block; margin-top: calc(var(--c) * .09); color: #ffb627;
+  font: 500 calc(var(--c) * .11)/1 Oswald, sans-serif; text-transform: uppercase; letter-spacing: .06em;
+}
+.card {
+  position: relative; width: var(--c); height: var(--c); perspective: calc(var(--c) * 3);
+  border-radius: calc(var(--c) * .13); box-shadow: 0 calc(var(--c) * .07) calc(var(--c) * .14) #0009;
+}
+.half { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; backface-visibility: hidden; }
+.half b {
+  display: block; height: var(--c); line-height: var(--c); color: #fff3d6;
+  font: 600 calc(var(--c) * .68)/var(--c) Oswald, "Arial Narrow", sans-serif; font-variant-numeric: tabular-nums;
+}
+.top {
+  top: 0; background: linear-gradient(#4a2b8c, #3a2076); border-bottom: 1px solid #120830;
+  border-radius: calc(var(--c) * .13) calc(var(--c) * .13) 0 0; transform-origin: bottom;
+}
+.bottom {
+  bottom: 0; background: linear-gradient(#2b1760, #35196a); border-top: 1px solid #6a4bb0;
+  border-radius: 0 0 calc(var(--c) * .13) calc(var(--c) * .13); transform-origin: top;
+}
+.bottom b { transform: translateY(-50%); }
+.flap-top { animation: fold .3s ease-in forwards; }
+.flap-bottom { transform: rotateX(90deg); animation: unfold .3s .3s ease-out forwards; }
+@keyframes fold { to { transform: rotateX(-90deg); } }
+@keyframes unfold { to { transform: rotateX(0); } }
+footer { position: absolute; bottom: 5vmin; left: 6vw; right: 6vw; font-size: clamp(.8rem, 2.4vmin, 1.5rem); font-weight: 300; }
+@media (max-height: 500px) {
+  .count { gap: 1vmin; padding: 15vmin 4vw 9vmin; }
+  .clock { --c: min(27vw, 36vmin); margin-top: 1vmin; }
+  .wish { bottom: 2%; }
+  h1 { font-size: 11vh; }
+  .line { font-size: .95rem; margin: 6px auto; max-width: 60ch; }
+  .from strong { font-size: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .wish { animation: none; } .flap-top, .flap-bottom { animation-duration: 1ms; animation-delay: 0s; } }
+.year { font: 800 1.15em Cinzel, Fraunces, Georgia, serif; font-variant-numeric: lining-nums; color: #ffb627; }
+
+/* Big greeting first, wish note a few seconds later */
+.wish h1 { font-size: clamp(3rem, min(11vw, 19vmin), 14rem); }
+.wish .line, .wish .from { animation: rise 1.2s 3s ease-out both; }
+@media (orientation: portrait) { .wish h1 { font-size: min(17vw, 9vh); } }
+@media (max-height: 500px) { .wish h1 { font-size: 16vh; } }
+@media (prefers-reduced-motion: reduce) { .wish .line, .wish .from { animation: none; } }
