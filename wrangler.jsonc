@@ -1,0 +1,6 @@
+{
+  "name": "new-year-countdown",
+  "compatibility_date": "2026-12-30",
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist" }
+}
